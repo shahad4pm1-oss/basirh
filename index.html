@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بصيرة — نموذج ثلاثي الأبعاد للعصا الذكية</title>
+<meta name="claude:search" content="عرض تفاعلي ثلاثي الأبعاد لعصا بيضاء ذكية تقرأ اللافتات العربية وتعرضها بلغة برايل تحت السبابة. فيه قصة متحركة لرجل كفيف يصل إلى عيادة الأسنان في ممر مستشفى بمساعدة العصا، وعرض منتج يدور ويفكّ القطع ويحوّل أي كلمة عربية يكتبها الزائر إلى نقاط برايل. يشبه صفحة إطلاق منتج أو عرض هاكاثون تفاعلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1eb,#111315);--ink:light-dark(#15181c,#eef0f2);--soft:light-dark(#59616b,#a9b0b8);--card:light-dark(#fff,#1b1e22);--line:light-dark(#e1ddd3,#2b2f35);--red:#C8102E;--green:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1320px;margin:0 auto;padding:16px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(26px,3.6vw,40px);line-height:1.15}
+h1 span{color:var(--red)}
+.sub{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tabs{display:flex;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:700;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<div class="top">
+  <div><h1>بصيرة <span>·</span> العصا التي تقرأ العربية</h1><p class="sub">فريق راصد · هاكاثون ابتكرها عربي ٢٠٢٦</p></div>
+  <div class="tabs" role="tablist"><button id="tStory" role="tab" aria-selected="true">القصة: يوم خالد في المستشفى</button><button id="tProd" role="tab" aria-selected="false">استكشف العصا</button></div>
+</div>
+
+<style>
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px 22px}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#dfe6e8;aspect-ratio:16/9;min-height:380px;user-select:none}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+.ov{position:absolute;pointer-events:none}
+#cap{top:16px;inset-inline:0;display:flex;justify-content:center}
+#cap span{background:rgba(18,21,25,.86);color:#fff;font-weight:700;font-size:clamp(15px,1.9vw,22px);padding:8px 20px;border-radius:12px;max-width:90%;text-align:center;transition:opacity .3s}
+#tags{inset:0}
+.tag3{position:absolute;transform:translate(-50%,-100%);font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tag3.no{background:#fff;color:#59616b;border:2px solid #9aa1a9}
+.tag3.ok{background:#1f9d55;color:#fff}
+.lbl{position:absolute;transform:translate(-50%,0);font-weight:700;font-size:20px;color:#15181c;white-space:nowrap}
+.lbl.cur{color:var(--red)}
+.comp{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;color:#fff;background:#15181c;border-radius:8px;padding:3px 9px;white-space:nowrap}
+#phone{inset-inline-start:18px;top:70px;width:min(300px,38%);background:#15181c;border-radius:26px;padding:9px;box-shadow:0 14px 34px rgba(0,0,0,.32);display:none}
+#phone .scr{background:#fff;border-radius:19px;padding:10px 11px 12px;color:#15181c;font-size:14px;line-height:1.6}
+#phone .hd{text-align:center;font-weight:700;margin-bottom:4px}
+#phone .b{border-radius:14px;padding:7px 10px;margin:7px 0}
+#phone .me{background:#e7f0fb;margin-inline-start:16px}
+#phone .ai{background:#f2f2ee;margin-inline-end:16px}
+#phone .mic{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-inline-end:6px;animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.2}}
+#phone .tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+#phone .tg b{font-size:12.5px;border-radius:99px;padding:1px 9px;background:#e4f5ea;color:#1a6f3f}
+#phone .tg b.x{background:#fde8e8;color:#a61b1b}
+#bp{left:18px;bottom:86px;background:rgba(255,255,255,.96);border:2px solid #15181c;border-radius:16px;padding:8px 12px 6px;display:none;direction:ltr}
+#bp .t{direction:rtl;text-align:center;font-weight:700;font-size:14px;color:var(--red)}
+#vib{right:18px;bottom:92px;display:none;align-items:center;gap:8px;background:#fff3c4;color:#5a4400;border:2px solid #f0b400;border-radius:99px;padding:4px 14px 4px 10px;font-weight:700;font-size:14px}
+#vib i{width:12px;height:12px;border-radius:50%;background:#f0b400;animation:pl .4s infinite}
+#end{inset:0;display:none;place-items:center;text-align:center;background:rgba(18,21,25,.82);color:#fff}
+#end h2{margin:0;font-size:clamp(40px,6vw,72px);line-height:1.2}
+#end p{margin:6px 0 0;font-size:clamp(17px,2.2vw,26px);color:#e6e6e0}
+#end small{display:block;margin-top:14px;color:#aab0b7;font-size:16px}
+/* chapter bar */
+.bar{position:absolute;inset-inline:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.92);border-radius:16px;padding:7px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.bar .pp{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:#15181c;color:#fff;font-size:18px}
+.chs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chs button{flex:1 0 auto;position:relative;border:0;background:#eceae3;color:#15181c;border-radius:10px;padding:6px 10px;min-height:44px;font-weight:700;font-size:13.5px;overflow:hidden;text-align:center}
+.chs button i{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(200,16,46,.18);width:0}
+.chs button.on{background:#15181c;color:#fff}
+.chs button.on i{background:rgba(255,255,255,.18)}
+.chs button span{position:relative}
+.hint{top:14px;inset-inline-end:16px;font-size:12.5px;color:#26323a;background:rgba(255,255,255,.75);border-radius:8px;padding:2px 9px;display:none}
+.load{inset:0;display:grid;place-items:center;font-weight:700;color:#334}
+</style>
+<div class="wrap">
+ <div class="stage" id="stage">
+  <canvas id="cv" aria-label="مشهد ثلاثي الأبعاد للعصا الذكية"></canvas>
+  <div class="ov load" id="load">جارٍ تحميل المشهد…</div>
+  <div class="ov" id="tags"></div>
+  <div class="ov" id="cap"><span id="capt">…</span></div>
+  <div class="ov" id="phone"></div>
+  <div class="ov" id="bp"></div>
+  <div class="ov" id="vib"><i></i><span id="vibt">اهتزاز</span></div>
+  <div class="ov hint" id="hint">اسحب للتدوير · عجلة للتقريب</div>
+  <div class="ov" id="end"><div><h2>بصيرة</h2><p>تحوّل النص العربي من حولك إلى برايل تحت أصابعك</p><small>فريق راصد · ابتكرها عربي ٢٠٢٦</small></div></div>
+  <div class="bar" id="bar"><button class="pp" id="pp" aria-label="تشغيل أو إيقاف">❚❚</button><div class="chs" id="chs"></div></div>
+ </div>
+</div>
+
+<style>
+.prod{max-width:1320px;margin:0 auto;padding:0 16px 30px;display:none;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.prod{grid-template-columns:minmax(0,1fr)}}
+.pc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.pc h3{margin:0 0 6px;font-size:18px}
+.pc p{margin:0 0 10px;color:var(--soft);font-size:14px}
+.tg2{display:flex;flex-wrap:wrap;gap:8px}
+.tg2 button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.tg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inrow{display:flex;gap:8px}
+.inrow input{flex:1;font-size:18px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.pager{display:flex;gap:8px;align-items:center;margin-top:8px}
+.pager button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-weight:700}
+.pager span{color:var(--soft);font-size:14px}
+.facts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.9;color:var(--soft)}
+.facts b{color:var(--ink)}
+</style>
+<div class="prod" id="prod">
+ <div class="pc"><h3>عرض القطع</h3><p>دوّر المقبض بالسحب، أو فكّه لترى ما بداخله.</p>
+  <div class="tg2"><button id="bSpin" aria-pressed="true">تدوير تلقائي</button><button id="bExp" aria-pressed="false">تفكيك القطع</button><button id="bFov" aria-pressed="false">مجال الكاميرا ١٢٠°</button><button id="bHand" aria-pressed="false">إظهار اليد</button></div></div>
+ <div class="pc"><h3>اكتب كلمة عربية</h3><p>تتحول فوراً إلى برايل العربي الموحّد على الخلايا الست، كلمة في كل صفحة.</p>
+  <div class="inrow"><input id="word" value="مرحبا بكم" aria-label="كلمة عربية" maxlength="60"></div>
+  <div class="pager"><button id="pPrev" aria-label="الصفحة السابقة">▲</button><button id="pNext" aria-label="الصفحة التالية">▼</button><span id="pInfo"></span></div></div>
+ <div class="pc"><h3>المواصفات</h3><ul class="facts">
+  <li><b>كاميرا واسعة ١٢٠°</b> مائلة للأعلى — لا حاجة لرفع العصا</li>
+  <li><b>٦ خلايا برايل</b> تحت السبابة · قطر النقطة ١٫٥ مم</li>
+  <li><b>اهتزاز</b> للتنبيهات · <b>صوت</b> اختياري</li>
+  <li>وزن الوحدة المستهدف <b>≤ ١٢٠ غ</b> · تُركَّب على أي عصا</li></ul>
+  <p style="margin:8px 0 0;font-size:12.5px">النموذج توضيحي، والدبابيس مكبّرة ليسهل رؤيتها.</p></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const $=id=>document.getElementById(id);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ez=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- braille ----------
+const AR={'ا':'⠁','ب':'⠃','ت':'⠞','ث':'⠹','ج':'⠚','ح':'⠱','خ':'⠭','د':'⠙','ذ':'⠮','ر':'⠗','ز':'⠵','س':'⠎','ش':'⠩','ص':'⠯','ض':'⠫','ط':'⠾','ظ':'⠿','ع':'⠷','غ':'⠣','ف':'⠋','ق':'⠟','ك':'⠅','ل':'⠇','م':'⠍','ن':'⠝','ه':'⠓','و':'⠺','ي':'⠊','ء':'⠄','أ':'⠌','إ':'⠨','آ':'⠜','ؤ':'⠳','ئ':'⠽','ة':'⠡','ى':'⠕','،':'⠐','؟':'⠦','!':'⠖','.':'⠲'};
+const DIG={'0':'⠚','1':'⠁','2':'⠃','3':'⠉','4':'⠙','5':'⠑','6':'⠋','7':'⠛','8':'⠓','9':'⠊'};const ARD='٠١٢٣٤٥٦٧٨٩';
+function units(w){w=w.replace(/[\u064B-\u0652\u0670\u0640]/g,'');const u=[];let n=false;
+  for(let i=0;i<w.length;i++){const c=w[i];let d=ARD.indexOf(c);d=d>=0?String(d):(DIG[c]?c:null);
+    if(d!==null){if(!n)u.push({b:'⠼',l:'رقم'});u.push({b:DIG[d],l:ARD[+d]});n=true;continue}n=false;
+    if(c==='ل'&&w[i+1]==='ا'){u.push({b:'⠧',l:'لا'});i++;continue}
+    if(AR[c])u.push({b:AR[c],l:c})}return u}
+function pages(text){const P=[];text.trim().split(/\s+/).filter(Boolean).forEach(w=>{const u=units(w);for(let k=0;k<u.length;k+=6)P.push({w,u:u.slice(k,k+6),cont:k+6<u.length})});return P}
+function panelSVG(u){let s='<svg width="300" height="100" viewBox="0 0 300 100">';
+  for(let c=0;c<6;c++){const x=4+c*49;s+=`<rect x="${x}" y="2" width="42" height="62" rx="8" fill="#e6e9ec"/>`;const code=u[c]?u[c].b.charCodeAt(0)-0x2800:0;
+    for(let col=0;col<2;col++)for(let row=0;row<3;row++){const up=(code>>(col*3+row))&1;s+=`<circle cx="${x+13+col*16}" cy="${14+row*19}" r="${up?6.6:4}" fill="${up?'#15181c':'#c3c9cf'}"/>`}
+    if(u[c])s+=`<text x="${x+21}" y="92" text-anchor="middle" font-size="${u[c].l.length>1?14:22}" font-weight="700" font-family="IBM Plex Sans Arabic,Tahoma" fill="#15181c">${u[c].l}</text>`}
+  return s+'</svg>'}
+
+// ---------- renderer ----------
+const cv=$('cv'),stage=$('stage');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+const std=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+const M=(g,m,cast=true,rec=true)=>{const x=new THREE.Mesh(g,m);x.castShadow=cast;x.receiveShadow=rec;return x};
+function ctex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const FONT='"IBM Plex Sans Arabic", Tahoma, sans-serif';
+
+// ---------- the smart handle (shared) ----------
+// local axis +y = towards the camera end (top). Braille window on +z. Thumb buttons on +x.
+const PITCH=.1,DS=.04,PIN_R=.0135;
+function buildHandle(){
+  const g=new THREE.Group();const parts={};
+  const graph=std(0x24272c,{roughness:.55}),rubber=std(0x1a1c20,{roughness:.9}),metal=std(0xb9bec4,{roughness:.3,metalness:.8}),red=std(0xC8102E,{roughness:.45});
+  const prof=[[.085,-.02],[.1,0],[.13,.06],[.155,.2],[.168,.4],[.172,.7],[.168,1.0],[.172,1.18],[.162,1.32],[.172,1.46],[.162,1.6],[.17,1.74],[.165,1.86],[.15,1.95],[.12,2.0]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const grip=M(new THREE.LatheGeometry(prof,64),graph.clone());g.add(grip);parts.grip=grip;
+  const rub=M(new THREE.LatheGeometry([[.169,1.05],[.175,1.1],[.175,1.7],[.169,1.75]].map(p=>new THREE.Vector2(p[0],p[1])),64),rubber);g.add(rub);parts.rub=rub;
+  const dome=M(new THREE.SphereGeometry(.12,40,20,0,Math.PI*2,0,Math.PI/2),graph.clone());dome.position.y=2.0;g.add(dome);parts.dome=dome;
+  const ring=M(new THREE.TorusGeometry(.172,.014,12,64),red);ring.rotation.x=Math.PI/2;ring.position.y=.22;g.add(ring);
+  const collar=M(new THREE.CylinderGeometry(.075,.085,.16,32),metal);collar.position.y=-.08;g.add(collar);
+  // camera module on top-front, looking along local (0.77,-0.64,0) rotated toward +x
+  const lensDir=V(.77,.35,0).normalize(); // forward-up relative to handle top
+  const housing=M(new THREE.CylinderGeometry(.06,.07,.07,32),graph.clone());const glass=M(new THREE.CircleGeometry(.045,32),new THREE.MeshPhysicalMaterial({color:0x2b4d70,roughness:.05,metalness:.2,clearcoat:1}));
+  const camHolder=new THREE.Group();camHolder.add(housing);glass.position.y=.0355;glass.rotation.x=-Math.PI/2;camHolder.add(glass);
+  const ledRing=M(new THREE.TorusGeometry(.055,.006,8,40),new THREE.MeshBasicMaterial({color:0x552222}));ledRing.rotation.x=Math.PI/2;ledRing.position.y=.036;camHolder.add(ledRing);
+  camHolder.quaternion.setFromUnitVectors(V(0,1,0),lensDir);camHolder.position.set(.1,1.93,0);g.add(camHolder);parts.cam=camHolder;parts.led=ledRing;parts.lensDir=lensDir;
+  // capture button on top front
+  const cap=M(new THREE.CylinderGeometry(.045,.045,.03,32),red);cap.position.set(0,2.08,0);g.add(cap);
+  // thumb buttons on +x
+  parts.btns=[0,1,2].map(i=>{const b=M(new THREE.BoxGeometry(.04,.075,.1),std(0xe9ecef,{roughness:.4}));b.position.set(.17,1.55-i*.11,0);g.add(b);return b});
+  // braille window on +z
+  const plate=M(new THREE.BoxGeometry(.19,.7,.03),metal);plate.position.set(0,.63,.158);g.add(plate);parts.plate=plate;
+  const pinsG=new THREE.Group();g.add(pinsG);const pinGeo=new THREE.CylinderGeometry(PIN_R,PIN_R,.03,14);pinGeo.rotateX(Math.PI/2);
+  const pinUp=std(0x15181c,{roughness:.35}),pinDn=std(0x9aa2aa,{roughness:.5});
+  const pins=[];for(let c=0;c<6;c++)for(let col=0;col<2;col++)for(let row=0;row<3;row++){const p=new THREE.Mesh(pinGeo,pinDn);p.position.set((1-row)*DS,.94-c*PITCH-col*DS,.172);p.userData={c,col,row,h:0,t:0,up:pinUp,dn:pinDn};pinsG.add(p);pins.push(p)}
+  parts.pinsG=pinsG;
+  // internals (visible in exploded view)
+  const battery=M(new THREE.CylinderGeometry(.07,.07,.5,24),std(0x2b6cb0,{roughness:.4}));battery.position.set(0,1.4,-.04);g.add(battery);
+  const pcb=M(new THREE.BoxGeometry(.2,.42,.025),std(0x1f7a45,{roughness:.5}));pcb.position.set(0,1.05,-.05);g.add(pcb);
+  const chip=M(new THREE.BoxGeometry(.08,.08,.02),std(0x111111));chip.position.set(0,0,.02);pcb.add(chip);
+  const motor=M(new THREE.CylinderGeometry(.05,.05,.03,24),std(0xd4a017,{metalness:.5,roughness:.4}));motor.rotation.x=Math.PI/2;motor.position.set(0,1.72,.02);g.add(motor);
+  const cellsMod=M(new THREE.BoxGeometry(.17,.66,.06),std(0x7a828c,{roughness:.5}));cellsMod.position.set(0,.63,.11);g.add(cellsMod);
+  parts.internal={battery,pcb,motor,cellsMod};
+  Object.values(parts.internal).forEach(m=>m.visible=false);
+  return {g,pins,parts};
+}
+function setPins(pins,u){pins.forEach(p=>{const d=p.userData;const code=u&&u[d.c]?u[d.c].b.charCodeAt(0)-0x2800:0;d.t=(code>>(d.col*3+d.row))&1})}
+function tickPins(pins,dt){pins.forEach(p=>{const d=p.userData;d.h+=(d.t-d.h)*Math.min(1,dt*9);p.scale.z=.25+d.h;p.position.z=.165+d.h*.014;p.material=d.h>.5?d.up:d.dn})}
+
+// =====================================================================
+// STORY WORLD
+// =====================================================================
+const W=new THREE.Scene();W.background=new THREE.Color(0xe9eef0);W.fog=new THREE.Fog(0xe9eef0,10,26);
+W.add(new THREE.HemisphereLight(0xffffff,0xb9b3a6,1.25));
+const key=new THREE.DirectionalLight(0xfff6ea,1.6);key.position.set(-3,9,-2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-6,right:8,top:12,bottom:-4,near:1,far:25});key.shadow.bias=-.0005;key.target.position.set(1,0,6);W.add(key,key.target);
+// corridor: main along +z (x -1.6..1.6), side branch at z 9..11 towards +x
+const floorTex=ctex(512,512,(g,w,h)=>{g.fillStyle='#e9e6df';g.fillRect(0,0,w,h);g.strokeStyle='#d6d2c9';g.lineWidth=4;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke()}});
+floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(8,8);
+const floor=M(new THREE.PlaneGeometry(16,16),std(0xffffff,{map:floorTex,roughness:.35}),false);floor.rotation.x=-Math.PI/2;floor.position.set(2,0,6);W.add(floor);
+const wallM=std(0xf4f3ee,{roughness:.9}),wainM=std(0xb7d3cf,{roughness:.8}),ceilM=std(0xffffff,{roughness:1});
+function wall(x,z,w,d,h=3){const m=M(new THREE.BoxGeometry(w,h,d),wallM,false);m.position.set(x,h/2,z);W.add(m);const b=M(new THREE.BoxGeometry(w+.01,.9,d+.01),wainM,false);b.position.set(x,.45,z);W.add(b);return m}
+wall(1.7,3.75,.2,10.3);   // left wall (x+) until junction z 9.9? left of walker facing +z is +x
+wall(-1.7,6.5,.2,15);    // right wall
+wall(1.7,13.5,.2,5);     // left wall after branch
+wall(3.6,8.9,3.6,.2);    // branch wall near
+wall(3.6,11.1,3.6,.2);   // branch wall far
+wall(5.5,10,.2,2.4);     // branch end (clinic)
+wall(0,-.9,3.6,.2);      // back wall
+// handrails
+const railM=std(0xc9a46a,{roughness:.5});
+for(const [x,z,len] of [[-1.58,6.5,14],[1.58,3.75,10]]){const r=M(new THREE.CylinderGeometry(.025,.025,len,12),railM);r.rotation.x=Math.PI/2;r.position.set(x,.95,z);W.add(r)}
+// tactile guide path (yellow)
+const tacTex=ctex(128,128,(g,w,h)=>{g.fillStyle='#f2c230';g.fillRect(0,0,w,h);g.fillStyle='#d9a90f';for(let i=0;i<4;i++)g.fillRect(14+i*30,6,8,h-12)});tacTex.wrapS=tacTex.wrapT=THREE.RepeatWrapping;tacTex.repeat.set(1,24);
+const tac=M(new THREE.PlaneGeometry(.4,12),std(0xffffff,{map:tacTex,roughness:.6}),false);tac.rotation.x=-Math.PI/2;tac.position.set(-.35,.004,4.5);W.add(tac);
+const tac2Tex=tacTex.clone();tac2Tex.repeat.set(1,9);tac2Tex.needsUpdate=true;const tac2=M(new THREE.PlaneGeometry(.4,4.6),std(0xffffff,{map:tac2Tex,roughness:.6}),false);tac2.rotation.x=-Math.PI/2;tac2.rotation.z=Math.PI/2;tac2.position.set(2.55,.004,10);W.add(tac2);
+// ceiling lights
+for(let z=0;z<14;z+=2.4){const l=new THREE.Mesh(new THREE.BoxGeometry(.9,.03,.5),new THREE.MeshBasicMaterial({color:0xffffff}));l.position.set(0,2.98,z);W.add(l)}
+const ceil=M(new THREE.PlaneGeometry(16,16),ceilM,false,false);ceil.rotation.x=Math.PI/2;ceil.position.set(2,3,6);W.add(ceil);
+const pl=new THREE.PointLight(0xffffff,6,9,1.6);pl.position.set(0,2.7,3);W.add(pl);const pl2=pl.clone();pl2.position.set(0,2.7,9);W.add(pl2);const pl3=pl.clone();pl3.position.set(4,2.7,10);W.add(pl3);
+// doors + signs
+const doorM=std(0x8fb0c8,{roughness:.5}),frameM=std(0xd9d6cf);
+function door(x,z,face){ // face: 1 => normal +x , -1 => -x, 'z' etc.
+  const g=new THREE.Group();const f=M(new THREE.BoxGeometry(.08,2.2,1.2),frameM);g.add(f);const d=M(new THREE.BoxGeometry(.1,2.05,1.0),doorM);d.position.y=-.06;g.add(d);
+  const h=M(new THREE.BoxGeometry(.05,.04,.18),std(0x888888,{metalness:.7}));h.position.set(-.07*face,-.1,.35);g.add(h);g.position.set(x,1.1,z);W.add(g);return g}
+let signTex={};
+function signMat(id,lines,bg,fg='#fff',w=1024,h=320){const t=ctex(w,h,(g,W2,H2)=>{g.fillStyle=bg;g.fillRect(0,0,W2,H2);g.fillStyle=fg;g.textAlign='center';g.direction='rtl';lines.forEach(L=>{g.font=`${L.wt||700} ${L.s}px ${FONT}`;g.fillText(L.t,W2/2,L.y)})});signTex[id]=t;return new THREE.MeshStandardMaterial({map:t,roughness:.45})}
+const SIGNS={};
+function makeSigns(){
+  for(const k in SIGNS)W.remove(SIGNS[k].m);
+  const mk=(id,lines,bg,w,h,pos,rotY,fg)=>{const mat=signMat(id,lines,bg,fg);const side=std(new THREE.Color(bg).multiplyScalar(.75));const m=M(new THREE.BoxGeometry(w,h,.04),[side,side,side,side,mat,side]);m.position.copy(pos);m.rotation.y=rotY;W.add(m);SIGNS[id]={m,w,h};return m};
+  mk('xray',[{t:'الأشعة',s:170,y:205}],'#2b5797',1.0,.31,V(-1.58,2.5,2.2),Math.PI/2);
+  mk('lab',[{t:'المختبر',s:170,y:205}],'#2b5797',1.0,.31,V(1.58,2.5,5.0),-Math.PI/2);
+  mk('ad',[{t:'خصم ٣٠٪',s:150,y:150},{t:'على النظارات الشمسية',s:66,y:250,wt:600}],'#e85d04',1.1,.62,V(-1.58,1.75,6.9),Math.PI/2);
+  mk('hang',[{t:'عيادة الأسنان  ←',s:120,y:130},{t:'المصعد  →',s:100,y:262}],'#0f6e4f',1.5,.47,V(0,2.42,8.55),Math.PI);
+  mk('dent',[{t:'عيادة الأسنان',s:150,y:210}],'#0f6e4f',1.2,.37,V(5.38,2.55,10),-Math.PI/2);
+}
+door(-1.62,2.2,1);door(1.62,5.0,-1);const dentDoor=door(5.42,10,-1);
+const adFrame=M(new THREE.BoxGeometry(.04,.7,1.18),std(0xffffff));adFrame.position.set(-1.6,1.75,6.9);W.add(adFrame);
+const hangers=[-.6,.6].map(x=>{const r=M(new THREE.CylinderGeometry(.008,.008,.35,8),std(0x777777,{metalness:.8}));r.position.set(x,2.82,8.55);W.add(r);return r});
+makeSigns();document.fonts&&document.fonts.ready.then(makeSigns);
+// scan boxes
+function scanBox(){const b=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),new THREE.LineBasicMaterial({color:0x22c55e,transparent:true}));b.visible=false;W.add(b);return b}
+const scans={lab:scanBox(),ad:scanBox(),hang:scanBox(),dent:scanBox()};
+
+// ---------- Khalid ----------
+const skinM=std(0xc68b5e,{roughness:.6}),thobeM=std(0xfbfaf5,{roughness:.85}),hairM=std(0x241b17,{roughness:.8}),shoeM=std(0x3a2a20,{roughness:.6});
+const shemTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#fbfaf6';g.fillRect(0,0,w,h);g.fillStyle='#c41e2f';for(let i=0;i<w;i+=32){g.fillRect(i,0,8,h);g.fillRect(0,i,w,8)}});shemTex.wrapS=shemTex.wrapT=THREE.RepeatWrapping;shemTex.repeat.set(5,4);
+const shemM=std(0xffffff,{map:shemTex,side:THREE.DoubleSide,roughness:.9});
+const K=new THREE.Group();W.add(K);
+const legs=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.09,.92,0);const leg=M(new THREE.CylinderGeometry(.06,.05,.84,14),std(0xece9e0));leg.position.y=-.42;p.add(leg);const sh=M(new THREE.BoxGeometry(.1,.07,.25),shoeM);sh.position.set(0,-.86,.05);p.add(sh);K.add(p);return p});
+const thobe=M(new THREE.LatheGeometry([[0,.14],[.27,.14],[.272,.3],[.245,.7],[.215,1.0],[.228,1.18],[.24,1.3],[.225,1.4],[.15,1.48],[.075,1.52],[0,1.52]].map(p=>new THREE.Vector2(p[0],p[1])),48),thobeM);thobe.scale.z=.74;K.add(thobe);
+const placket=M(new THREE.BoxGeometry(.02,.28,.01),std(0xe6e3da));placket.position.set(0,1.34,.172);K.add(placket);
+const neck=M(new THREE.CylinderGeometry(.052,.058,.12,16),skinM);neck.position.y=1.55;K.add(neck);
+const head=new THREE.Group();head.position.y=1.68;K.add(head);
+const skull=M(new THREE.SphereGeometry(.1,36,28),skinM);skull.scale.set(.95,1.13,1.02);head.add(skull);
+const nose=M(new THREE.ConeGeometry(.02,.055,14),skinM);nose.rotation.x=Math.PI/2;nose.position.set(0,-.005,.107);head.add(nose);
+[-1,1].forEach(s=>{const e=M(new THREE.SphereGeometry(.022,12,10),skinM);e.scale.set(.5,1,.8);e.position.set(s*.096,0,-.005);head.add(e)});
+const beard=M(new THREE.SphereGeometry(.104,32,20,0,Math.PI*2,Math.PI*.66,Math.PI*.34),hairM);beard.scale.set(.97,1.12,1.05);beard.position.set(0,-.004,.006);head.add(beard);
+const must=M(new THREE.BoxGeometry(.06,.012,.02),hairM);must.position.set(0,-.04,.1);head.add(must);
+const glasses=M(new THREE.BoxGeometry(.17,.038,.02),std(0x0b0e12,{roughness:.15,metalness:.5}));glasses.position.set(0,.02,.098);head.add(glasses);
+const capG=M(new THREE.SphereGeometry(.118,36,18,0,Math.PI*2,0,Math.PI*.55),shemM);capG.position.y=.012;capG.scale.set(1,1.05,1.04);head.add(capG);
+[-1,1].forEach(s=>{const f=M(new THREE.BoxGeometry(.11,.36,.012),shemM);f.position.set(s*.135,-.17,.02);f.rotation.z=s*.12;f.rotation.y=s*.25;head.add(f)});
+const back=M(new THREE.CylinderGeometry(.12,.25,.4,28,1,true,Math.PI*.6,Math.PI*.8),shemM);back.position.set(0,-.2,-.02);head.add(back);
+[[.07,.118],[.045,.123]].forEach(([y,r])=>{const a=M(new THREE.TorusGeometry(r,.011,10,48),std(0x111111,{roughness:.6}));a.rotation.x=Math.PI/2;a.position.y=y;head.add(a)});
+function arm(s){const sh=new THREE.Group();sh.position.set(s*.25,1.4,0);K.add(sh);
+  const up=M(new THREE.CylinderGeometry(.058,.055,.3,14),thobeM);up.position.y=-.15;sh.add(up);
+  const el=new THREE.Group();el.position.y=-.3;sh.add(el);const fo=M(new THREE.CylinderGeometry(.055,.068,.27,14),thobeM);fo.position.y=-.135;el.add(fo);
+  const hand=new THREE.Group();hand.position.y=-.3;el.add(hand);const palm=M(new THREE.BoxGeometry(.075,.1,.035),skinM);palm.position.y=-.03;hand.add(palm);
+  const fing=M(new THREE.BoxGeometry(.07,.05,.03),skinM);fing.position.set(0,-.09,.015);fing.rotation.x=.6;hand.add(fing);
+  return {sh,el,hand}}
+const armR=arm(-1),armL=arm(1);   // right side is -x when facing +z
+K.position.set(-.35,0,.4);
+
+// cane in world
+const caneG=new THREE.Group();W.add(caneG);
+const H1=buildHandle();const HS=.095;H1.g.scale.setScalar(HS);caneG.add(H1.g);
+const shaft=M(new THREE.CylinderGeometry(.0065,.0065,1,14),std(0xfafaf8,{roughness:.35}));caneG.add(shaft);
+const bands=[0,1].map(()=>{const b=M(new THREE.CylinderGeometry(.0068,.0068,.1,14),std(0xC8102E,{roughness:.4}));caneG.add(b);return b});
+const ctip=M(new THREE.SphereGeometry(.014,14,10),std(0xe9ecef));caneG.add(ctip);
+const vibRing=new THREE.Mesh(new THREE.TorusGeometry(.04,.004,8,40),new THREE.MeshBasicMaterial({color:0xffb703,transparent:true,opacity:0}));W.add(vibRing);
+// camera frustum
+const fr=new THREE.Group();W.add(fr);
+const frL=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffb703,transparent:true,opacity:.7}));fr.add(frL);
+const frM=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));fr.add(frM);
+function frustum(o,f,reach,col){const up=V(0,1,0);const r=new THREE.Vector3().crossVectors(f,up).normalize(),u=new THREE.Vector3().crossVectors(r,f).normalize();const th=Math.tan(1.047),tv=Math.tan(.66);
+  const cs=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>o.clone().add(f.clone().add(r.clone().multiplyScalar(a*th)).add(u.clone().multiplyScalar(b*tv)).multiplyScalar(reach)));
+  const lp=[],tp=[];cs.forEach((c,i)=>{const n=cs[(i+1)%4];lp.push(o.x,o.y,o.z,c.x,c.y,c.z,c.x,c.y,c.z,n.x,n.y,n.z);tp.push(o.x,o.y,o.z,c.x,c.y,c.z,n.x,n.y,n.z)});
+  frL.geometry.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));frM.geometry.setAttribute('position',new THREE.Float32BufferAttribute(tp,3));frL.material.color.set(col);frM.material.color.set(col)}
+
+function poseCane(sweep){
+  K.updateMatrixWorld(true);
+  const hp=new THREE.Vector3();armR.hand.getWorldPosition(hp);hp.y-=.04;
+  const fwd=V(0,0,1).applyQuaternion(K.quaternion),right=V(-1,0,0).applyQuaternion(K.quaternion);
+  const tip=hp.clone().addScaledVector(fwd,.95).addScaledVector(right,.12+sweep);tip.y=0.014;
+  const top=hp.clone().addScaledVector(fwd,-.05).add(V(0,.08,0));
+  const yA=new THREE.Vector3().subVectors(top,tip);const Lc=yA.length();yA.normalize();
+  let xA=V(0,1,0).addScaledVector(yA,-yA.y).normalize();const zA=new THREE.Vector3().crossVectors(xA,yA).normalize();
+  // make window (+z) face outward (to the walker's right)
+  if(zA.dot(right)<0){zA.negate();xA.negate()}
+  const m=new THREE.Matrix4().makeBasis(xA,yA,zA);caneG.quaternion.setFromRotationMatrix(m);caneG.position.copy(tip);
+  const hl=2.0*HS;const sl=Lc-hl;shaft.scale.y=sl;shaft.position.y=sl/2;bands[0].position.y=.12;bands[1].position.y=.32;H1.g.position.y=sl+.0;
+  caneG.updateMatrixWorld(true);
+  const lensW=new THREE.Vector3();H1.parts.cam.getWorldPosition(lensW);
+  vibRing.position.copy(caneG.localToWorld(V(0,sl+1.6*HS,0)));vibRing.quaternion.copy(caneG.quaternion);vibRing.rotateX(Math.PI/2);
+  return {lensW,fwd,right}}
+
+// ---------- story timeline ----------
+const CH=[
+ {t:'المهمة',a:0,b:9},
+ {t:'يمشي في الممر',a:9,b:17},
+ {t:'يتجاهل ما لا يهمه',a:17,b:25},
+ {t:'تنبيه!',a:25,b:31},
+ {t:'يقرأ بإصبعه',a:31,b:45},
+ {t:'يصل بنفسه',a:45,b:60}];
+const TOTAL=60;
+$('chs').innerHTML=CH.map((c,i)=>`<button data-i="${i}"><i></i><span>${(i+1).toLocaleString('ar-EG')}. ${c.t}</span></button>`).join('');
+let T=0,playing=!RM,mode='story';
+$('chs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;T=CH[+b.dataset.i].a+.01;playing=true;updPP()});
+const updPP=()=>{$('pp').textContent=playing?'❚❚':'▶'};$('pp').addEventListener('click',()=>{if(T>=TOTAL-.05)T=0;playing=!playing;updPP()});updPP();
+
+// path of Khalid: returns {pos, rotY, walking}
+function kPath(t){
+  if(t<9)return {p:V(-.35,0,.4),r:0,w:false};
+  if(t<25){const k=(t-9)/16;return {p:V(-.35,0,lerp(.4,7.6,ez(k*1.02))),r:0,w:t<24.4}}
+  if(t<45)return {p:V(-.35,0,7.6),r:0,w:false};
+  // 45-60: walk to junction centre, turn left (+x), walk to clinic
+  const t2=t-45;
+  if(t2<3)return {p:V(lerp(-.35,.1,ez(t2/3)),0,lerp(7.6,10,ez(t2/3))),r:0,w:true};
+  if(t2<4.2)return {p:V(.1,0,10),r:ez((t2-3)/1.2)*Math.PI/2,w:false};
+  const k=cl((t2-4.2)/6);return {p:V(lerp(.1,4.6,ez(k)),0,10),r:Math.PI/2,w:k<1};
+}
+// camera shots: returns [pos,target]
+function shot(t,kp){
+  const p=kp.p;
+  if(t<9){const a=t/9;return [V(1.6-a*.6,1.75,p.z+2.6-a*.3),V(p.x,1.35,p.z)]}
+  if(t<17){return [V(.95,1.75,p.z+2.3),V(p.x-.1,1.2,p.z+.3)]}
+  if(t<25){return [V(1.3,2.0,p.z-2.2),V(-.2,1.5,p.z+2.2)]}
+  if(t<31){const a=ez((t-25)/6);return [V(lerp(1.3,.9,a),lerp(2,1.55,a),p.z-lerp(2.2,1.2,a)),V(0,lerp(1.6,2.1,a),8.4)]}
+  if(t<45)return null; // close-up scene
+  const t2=t-45;if(t2<4.5)return [V(1.4,1.9,p.z-2.2),V(p.x+.4,1.3,p.z+1)];
+  return [V(p.x-1.9,1.75,10.75),V(p.x+1.6,1.7,10)];
+}
+const CAPS=t=>t<9?(t<4.5?'هذا خالد… كفيف، وعنده موعد اليوم في عيادة الأسنان':'يخبر تطبيق «بصيرة» بصوته: ماذا يريد أن يعرف اليوم؟'):
+  t<16.6?'يمشي على المسار الأرضي… والعصا تراقب بصمت بكاميرا واسعة ١٢٠°':t<17?'':
+  t<25?(t<19.2?'«المختبر»… ليس في قائمته ← لا اهتزاز':(t<22?'إعلان «خصم ٣٠٪»… تجاهل ← لا اهتزاز':'يقترب من التقاطع…')):
+  t<31?(t<27.5?'«عيادة الأسنان» في قائمته!':'اهتزازتان… يتوقف خالد'):
+  t<45?(t<33?'تحت سبّابته… ترتفع دبابيس برايل العربي الموحّد':'يقرأ من اليسار إلى اليمين، ويقلّب بإبهامه ▼'):
+  t<55?'يلتفت يساراً… ويمشي إلى العيادة بنفسه':'وصل خالد — بلا مساعدة أحد';
+
+// phone content
+const PHONE_ME='«عندي موعد اليوم في عيادة الأسنان. نبّهني لها وللمخرج، ولا تعلّمني بالإعلانات»';
+function phoneHTML(t){const n=Math.floor(cl((t-1.5)/3)*PHONE_ME.length);const showAi=t>5.2;
+  return `<div class="scr"><div class="hd">تطبيق بصيرة · مهمة اليوم</div><div class="b me">${t<4.6?'<span class="mic"></span>':''}${PHONE_ME.slice(0,n)}</div>${showAi?`<div class="b ai">تمام يا خالد. العصا شغّالة، وبنبّهك فقط لـ:<div class="tg"><b>عيادة الأسنان</b><b>مخرج</b><b class="x">إعلانات</b><b class="x">الباقي</b></div></div>`:''}</div>`}
+
+// =====================================================================
+// PRODUCT / CLOSE-UP SCENE
+// =====================================================================
+const S2=new THREE.Scene();S2.background=new THREE.Color(0xe7ebee);
+S2.add(new THREE.HemisphereLight(0xffffff,0xa9a395,1.1));
+const k2=new THREE.DirectionalLight(0xffffff,2.2);k2.position.set(2,4,5);k2.castShadow=true;k2.shadow.mapSize.set(1024,1024);S2.add(k2);
+const rim=new THREE.DirectionalLight(0xbfd7ff,1.2);rim.position.set(-4,2,-3);S2.add(rim);
+const stageFloor=M(new THREE.CircleGeometry(4,64),std(0xdde2e6,{roughness:.9}),false);stageFloor.rotation.x=-Math.PI/2;stageFloor.position.y=-.65;S2.add(stageFloor);
+const H2=buildHandle();const prodG=new THREE.Group();S2.add(prodG);
+H2.g.rotation.z=Math.PI/2;H2.g.position.set(1.0,0,0); // horizontal, top (camera) at left
+prodG.add(H2.g);
+const shaft2=M(new THREE.CylinderGeometry(.06,.06,2.6,24),std(0xfafaf8,{roughness:.35}));shaft2.rotation.z=Math.PI/2;shaft2.position.set(2.35,0,0);prodG.add(shaft2);
+const band2=M(new THREE.CylinderGeometry(.062,.062,.4,24),std(0xC8102E,{roughness:.4}));band2.rotation.z=Math.PI/2;band2.position.set(2.9,0,0);prodG.add(band2);
+// stylised hand for close-up
+const handG=new THREE.Group();H2.g.add(handG);
+const hskin=std(0xc68b5e,{roughness:.55});
+const palm=M(new THREE.SphereGeometry(.26,32,24),hskin);palm.scale.set(1.05,1.5,.9);palm.position.set(-.05,1.38,-.17);handG.add(palm);
+const curl=[0,1,2].map(i=>{const f=M(new THREE.CapsuleGeometry(.055,.16,8,16),hskin);f.rotation.x=Math.PI/2;f.position.set(-.17,1.25+i*.13,.06);handG.add(f);return f});
+const thumb=M(new THREE.CapsuleGeometry(.06,.22,8,16),hskin);thumb.rotation.z=.9;thumb.position.set(.17,1.52,.1);handG.add(thumb);
+const sleeve=M(new THREE.CylinderGeometry(.3,.34,.7,32),thobeM);sleeve.position.set(-.1,1.95,-.25);sleeve.rotation.x=.5;handG.add(sleeve);
+const index=new THREE.Group();index.position.set(0,1.12,.215);handG.add(index);
+const idxBody=M(new THREE.CylinderGeometry(.052,.056,1,20),hskin);index.add(idxBody);
+const idxTip=M(new THREE.SphereGeometry(.052,20,14),hskin);index.add(idxTip);
+const nail=M(new THREE.SphereGeometry(.04,16,10),std(0xf1d4bf,{roughness:.3}));nail.scale.set(.9,1.3,.35);index.add(nail);
+function setIndex(tipY){const len=1.12-tipY;idxBody.scale.y=len;idxBody.position.y=-len/2;idxTip.position.y=-len;nail.position.set(0,-len+.03,.035)}
+setIndex(1.0);handG.visible=false;
+// exploded view helpers
+const EXP={battery:V(.42,0,0),pcb:V(.5,0,.05),motor:V(.48,.32,0),cellsMod:V(-.42,0,0)};
+const BASE={};for(const k in H2.parts.internal)BASE[k]=H2.parts.internal[k].position.clone();
+const camProd=new THREE.PerspectiveCamera(32,1,.05,50);
+const controls=new OrbitControls(camProd,cv);controls.enableDamping=true;controls.target.set(.15,.22,0);controls.minDistance=1.6;controls.maxDistance=9;controls.autoRotate=true;controls.autoRotateSpeed=1.2;controls.enabled=false;
+camProd.position.set(.15,.55,4.0);
+// product FOV cone
+const fovG=new THREE.Group();S2.add(fovG);
+{const f=V(-1,0,0);const o=V(0,0,0);const c=new THREE.Mesh(new THREE.ConeGeometry(Math.tan(1.047)*2.2,2.2,48,1,true),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));c.rotation.z=-Math.PI/2;c.position.x=-1.1;fovG.add(c);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ConeGeometry(Math.tan(1.047)*2.2,2.2,12,1,true)),new THREE.LineBasicMaterial({color:0xe0a800}));e.rotation.z=-Math.PI/2;e.position.x=-1.1;fovG.add(e);}
+fovG.visible=false;
+
+// cameras
+const camW=new THREE.PerspectiveCamera(42,1,.03,60);
+const camC=new THREE.PerspectiveCamera(30,1,.05,40); // close-up in story
+
+// ---------- product UI ----------
+let spin=true,exploded=false,showFov=false,showHand=false,pgs=[],pi=0;
+const tog=(id,fn)=>$(id).addEventListener('click',e=>{const v=fn();e.currentTarget.setAttribute('aria-pressed',v)});
+tog('bSpin',()=>(spin=!spin));tog('bExp',()=>(exploded=!exploded));tog('bFov',()=>(showFov=!showFov));tog('bHand',()=>(showHand=!showHand));
+function setWordProd(){pgs=pages($('word').value);pi=Math.min(pi,Math.max(0,pgs.length-1));$('pInfo').textContent=pgs.length?`صفحة ${(pi+1).toLocaleString('ar-EG')} من ${pgs.length.toLocaleString('ar-EG')} · «${pgs[pi].w}»${pgs[pi].cont?' (تكملة)':''}`:'اكتب كلمة عربية';
+  if(mode==='prod'){setPins(H2.pins,pgs[pi]?pgs[pi].u:null);bp.innerHTML=pgs[pi]?`<div class="t">«${pgs[pi].w}» — يُقرأ من اليسار إلى اليمين</div>`+panelSVG(pgs[pi].u):'';bp.style.display=pgs[pi]?'block':'none'}}
+$('word').addEventListener('input',()=>{pi=0;setWordProd()});
+$('pPrev').addEventListener('click',()=>{pi=Math.max(0,pi-1);setWordProd()});$('pNext').addEventListener('click',()=>{pi=Math.min(pgs.length-1,pi+1);setWordProd()});
+
+// ---------- mode switch ----------
+const bp=$('bp'),phone=$('phone'),capEl=$('capt'),tags=$('tags'),vib=$('vib'),endEl=$('end');
+function setMode(m){mode=m;$('tStory').setAttribute('aria-selected',m==='story');$('tProd').setAttribute('aria-selected',m==='prod');
+  $('bar').style.display=m==='story'?'flex':'none';$('cap').style.display=m==='story'?'flex':'none';$('prod').style.display=m==='prod'?'grid':'none';$('hint').style.display=m==='prod'?'block':'none';
+  controls.enabled=m==='prod';phone.style.display='none';endEl.style.display='none';vib.style.display='none';
+  if(m==='prod'){handG.visible=showHand;setWordProd()}else{bp.style.display='none'}}
+$('tStory').addEventListener('click',()=>setMode('story'));$('tProd').addEventListener('click',()=>setMode('prod'));
+
+// ---------- resize ----------
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);for(const c of [camW,camC,camProd]){c.aspect=r.width/r.height;c.updateProjectionMatrix()}}
+new ResizeObserver(resize).observe(stage);resize();
+
+function proj(v,cam){const p=v.clone().project(cam);const r=cv.getBoundingClientRect();return [(p.x+1)/2*r.width,(1-p.y)/2*r.height,p.z<1]}
+
+// ---------- story close-up pages ----------
+const CLOSE=[{w:'عيادة',a:31.4,b:36},{w:'الأسنان',a:36,b:40.6},{w:'يسار',a:40.6,b:45}];
+
+// ---------- main loop ----------
+let last=performance.now();const camWp=V(1.6,1.75,3),camWt=V(-.35,1.35,.4);
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(mode==='story'){
+    if(playing){T+=dt;if(T>=TOTAL){T=TOTAL;playing=false;updPP()}}
+    const t=T;
+    // chapter bar
+    document.querySelectorAll('#chs button').forEach((b,i)=>{const c=CH[i];b.classList.toggle('on',t>=c.a&&t<c.b);b.querySelector('i').style.width=(cl((t-c.a)/(c.b-c.a))*100)+'%'});
+    capEl.textContent=CAPS(t);
+    const kp=kPath(t);K.position.copy(kp.p);K.rotation.y=kp.r;
+    const ph=t*5.2;const sw=kp.w?Math.sin(ph):0;
+    legs[0].rotation.x=sw*.42;legs[1].rotation.x=-sw*.42;K.position.y=kp.w?Math.abs(Math.cos(ph))*.018:0;
+    armL.sh.rotation.x=kp.w?-sw*.3:0;armL.el.rotation.x=-.15;
+    armR.sh.rotation.x=-.55;armR.el.rotation.x=-.75;armR.sh.rotation.z=-.06;
+    thobe.rotation.x=kp.w?sw*.03:0;head.rotation.y=(t>25&&t<28)?Math.sin((t-25)*2)*.08:0;
+    const sweep=kp.w?Math.sin(ph/2)*.32:0;
+    const {lensW,fwd}=poseCane(sweep);
+    // frustum: on from chapter 2 (mission active)
+    tickPins(H1.pins,dt);
+    const scanning=t>9&&t<45;fr.visible=scanning&&t<31;
+    let alert=false;
+    const fdir=fwd.clone().add(V(0,.18,0)).normalize();
+    // detections
+    const det={lab:[16.6,19.2],ad:[19.2,22],hang:[24.6,31],dent:[52,60]};
+    let tagH='';
+    for(const id in scans){const s=scans[id],S=SIGNS[id];const on=t>=det[id][0]&&t<det[id][1];s.visible=on&&!!S;
+      if(on&&S){s.position.copy(S.m.position);s.quaternion.copy(S.m.quaternion);s.scale.set(S.w+.12,S.h+.12,.06);const ok=id==='hang'||id==='dent';s.material.color.set(ok?0x22c55e:0x9aa1a9);
+        const [x,y,vis]=proj(S.m.position.clone().add(V(0,S.h/2+.12,0)),camW);if(vis)tagH+=`<div class="tag3 ${ok?'ok':'no'}" style="left:${x}px;top:${y}px">${ok?'✓ مطابق لقائمتك':'تجاهل · لا اهتزاز'}</div>`;
+        if(id==='hang'&&t<29)alert=true}}
+    if(fr.visible)frustum(lensW,fdir,(t>25)?1.4:2.2,alert?0x22c55e:0xffb703);
+    H1.parts.led.material.color.set(scanning?0xff3030:0x552222);
+    const buzz=alert&&((t*3)%1<.4);vibRing.material.opacity=buzz?.95:0;vibRing.scale.setScalar(buzz?1+((now/120)%1)*.7:1);
+    // overlays
+    phone.style.display=t<9?'block':'none';if(t<9)phone.innerHTML=phoneHTML(t);
+    vib.style.display=buzz?'flex':'none';$('vibt').textContent='اهتزازتان: وُجد ما طلبته';
+    endEl.style.display=t>=55.5?'grid':'none';endEl.style.opacity=cl((t-55.5)/1.2);
+    // choose scene
+    if(t>=31&&t<45){
+      handG.visible=true;controls.enabled=false;fovG.visible=false;
+      Object.keys(H2.parts.internal).forEach(k=>H2.parts.internal[k].visible=false);H2.parts.grip.material.transparent=false;H2.parts.grip.material.opacity=1;
+      prodG.rotation.set(0,0,0);
+      const pg=CLOSE.find(c=>t>=c.a&&t<c.b)||CLOSE[0];const lt=t-pg.a;const u=units(pg.w);
+      if(lt<.35)setPins(H2.pins,null);else setPins(H2.pins,u);
+      tickPins(H2.pins,dt);
+      const fk=ez(cl((lt-1)/(pg.b-pg.a-1.6)));const n=Math.max(1,u.length);const y0=.94,y1=.94-(n-1)*PITCH-DS;setIndex(lerp(y0+.02,y1,fk));
+      thumb.position.y=lt<.4?1.62:1.52;thumb.material=hskin;
+      const ca=ez(cl((t-31)/1.5));camC.position.set(lerp(.4,.05,ca),lerp(1.4,.75,ca),lerp(3.2,2.2,ca));camC.lookAt(.15,-.02,0);
+      bp.style.display=lt>.4?'block':'none';bp.innerHTML=`<div class="t">«${pg.w}» — صفحة ${(CLOSE.indexOf(pg)+1).toLocaleString('ar-EG')} من ٣</div>`+panelSVG(u);
+      // letters under cells
+      let lh='';u.forEach((x,c)=>{const wp=H2.g.localToWorld(V(-.3,.94-c*PITCH-DS/2,.17));const [px,py,vis]=proj(wp,camC);const cur=Math.min(n-1,Math.floor(fk*n))===c;if(vis&&lt>.4)lh+=`<div class="lbl ${cur?'cur':''}" style="left:${px}px;top:${py}px">${x.l}</div>`});
+      tags.innerHTML=lh;
+      renderer.render(S2,camC);
+    } else {
+      bp.style.display='none';
+      const s=shot(t,kp);camWt.lerp(s[1],1-Math.exp(-dt*3));camWp.lerp(s[0],1-Math.exp(-dt*3));
+      if(Math.abs(t-(T))<1e-6&&(now-jumpAt<60)){camWp.copy(s[0]);camWt.copy(s[1])}
+      camW.position.copy(camWp);camW.lookAt(camWt);
+      tags.innerHTML=tagH;renderer.render(W,camW);
+    }
+  } else {
+    // product mode
+    controls.autoRotate=spin&&!RM;controls.update();
+    handG.visible=showHand;fovG.visible=showFov;
+    const ek=exploded?1:0;
+    H2.parts.grip.material.transparent=true;H2.parts.grip.material.opacity=lerp(H2.parts.grip.material.opacity??1,exploded?.18:1,.15);H2.parts.grip.material.depthWrite=!exploded;
+    H2.parts.rub.visible=!exploded;
+    for(const k in H2.parts.internal){const m=H2.parts.internal[k];m.visible=exploded||m.position.distanceTo(BASE[k])>.01;m.position.lerp(exploded?BASE[k].clone().add(EXP[k]):BASE[k],.12)}
+    H2.parts.led.material.color.set(showFov?0xff3030:0x552222);
+    if(showFov){const lw=new THREE.Vector3();H2.parts.cam.getWorldPosition(lw);fovG.position.copy(lw);const d=H2.parts.lensDir.clone().applyQuaternion(H2.g.getWorldQuaternion(new THREE.Quaternion()));fovG.quaternion.setFromUnitVectors(V(-1,0,0),d)}
+    tickPins(H2.pins,dt);
+    setIndex(.94-1*PITCH);
+    let lh='';
+    const C=[['كاميرا واسعة ١٢٠°',V(.15,2.08,0)],['زر الالتقاط',V(0,2.12,0)],['أزرار الإبهام',V(.24,1.44,0)],['٦ خلايا برايل',V(0,.63,.26)],['حلقة عاكسة',V(.2,.22,0)]];
+    if(exploded)C.push(['البطارية',H2.parts.internal.battery.position.clone().add(V(.12,0,0))],['المعالج ESP32-S3',H2.parts.internal.pcb.position.clone().add(V(.08,0,0))],['محرك الاهتزاز',H2.parts.internal.motor.position.clone().add(V(.1,0,0))],['وحدة الخلايا',H2.parts.internal.cellsMod.position.clone().add(V(-.1,0,0))]);
+    C.forEach(([tx,v])=>{const [x,y,vis]=proj(H2.g.localToWorld(v.clone()),camProd);if(vis)lh+=`<div class="comp" style="left:${x}px;top:${y}px">${tx}</div>`});
+    tags.innerHTML=lh;
+    renderer.render(S2,camProd);
+  }
+  requestAnimationFrame(frame);
+}
+let jumpAt=0;$('chs').addEventListener('click',()=>{jumpAt=performance.now()});
+$('load').remove();setMode('story');
+window.__go=t=>{T=t;jumpAt=performance.now();playing=false;updPP()};window.__mode=setMode;window.__play=()=>{playing=true};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
